@@ -46,7 +46,10 @@ img{display:block}
 .hero{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:32px;align-items:center;padding-block:8px}
 .hero>*{min-width:0}
 .hero::before{content:"";position:absolute;z-index:-1;inset:-30px 0 -20px 25%;background:radial-gradient(closest-side,color-mix(in srgb,var(--mist) 50%,transparent),transparent)}
-.names{display:flex;flex-direction:column;margin:0 0 14px;color:var(--mute);font-family:var(--thai)}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.badge{flex:none;width:72px;height:72px;border-radius:50%;background:var(--btn);display:grid;place-items:center;padding:9px}
+.badge img{width:100%;height:100%;object-fit:contain}
+.names{display:flex;flex-direction:column;margin:0;color:var(--mute);font-family:var(--thai)}
 .names b{color:var(--ink);font:700 1.15rem var(--disp)}
 .hero h1{font:900 clamp(2.4rem,7vw,4.2rem)/1.2 var(--disp);margin:0 0 14px}
 :root[lang="en"] .hero h1{font-weight:700}
@@ -139,9 +142,10 @@ blockquote{margin:8px 0 0;padding:14px 18px;background:var(--card);border-radius
 .card.active{--f:1}
 .card.active:hover .stack,.card.active:focus-visible .stack{transform:translateY(-4px)}
 .stack{transition:transform .3s}
-.nav{position:absolute;top:50%;z-index:500;width:44px;height:44px;margin-top:-22px;padding:0;display:grid;place-items:center;font-size:1.2rem;background:var(--card);box-shadow:0 2px 8px rgb(0 0 0/.18)}
-.nav.l{left:4px}.nav.r{right:4px}
+.irow{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px}
+.nav{width:44px;height:44px;padding:0;display:grid;place-items:center;font-size:1.2rem;background:var(--card);box-shadow:0 2px 8px rgb(0 0 0/.18)}
 .info{max-width:560px;margin:8px auto 0;text-align:center;transition:opacity .3s,transform .3s}
+#iT,#ib{transition:opacity .25s}
 .info h3{font-size:1.9rem}
 .info .meta{color:var(--mute);margin:2px 0 6px;font-variant-numeric:tabular-nums}
 .info p{margin:0 0 14px}
@@ -167,7 +171,7 @@ blockquote{margin:8px 0 0;padding:14px 18px;background:var(--card);border-radius
 .lb{position:fixed;inset:0;z-index:50;background:#08110df2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px calc(env(safe-area-inset-bottom,0px) + 16px);color:#fff}
 .lb img{max-width:100%;max-height:75vh;width:min(900px,100%);object-fit:contain;min-height:0}
 .lb button{color:#fff;background:#ffffff1a;border-color:#ffffff40}
-@media (max-width:640px){.collage{max-width:420px}.hero,.where,.mark{grid-template-columns:minmax(0,1fr)}.mark .logo{max-width:220px}.creed>li{grid-template-columns:40px minmax(0,1fr)}.nav{width:38px;height:38px;margin-top:-19px}.mas{columns:2 120px}}
+@media (max-width:640px){.collage{max-width:420px}.hero,.where,.mark{grid-template-columns:minmax(0,1fr)}.mark .logo{max-width:220px}.creed>li{grid-template-columns:40px minmax(0,1fr)}.irow{grid-template-columns:40px minmax(0,1fr) 40px}.nav{width:40px;height:40px}.mas{columns:2 120px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 
@@ -179,23 +183,19 @@ blockquote{margin:8px 0 0;padding:14px 18px;background:var(--card);border-radius
 <section id="p-home">
  <div class="hero">
   <div>
-   <p class="names"><b>泰人聯繫教會感恩堂</b><span lang="th">คริสตจักรไทยสายสัมพันธ์</span></p>
+   <div class="brand"><span class="badge"><img src="img/logo-white.png" alt="教會標誌：泰國地圖、一大一小兩隻手與青馬大橋"></span><p class="names"><b>泰人聯繫教會感恩堂</b><span lang="th">คริสตจักรไทยสายสัมพันธ์</span></p></div>
    <h1 data-i="h_title"></h1>
    <p class="lead" data-i="h_lead"></p>
    <div class="row"><button class="primary" data-go="creed" data-i="b_about"></button><button data-go="times" data-i="b_join"></button></div>
   </div>
   <div class="collage">
-   <div class="c1"><img src="img/2004-03.jpg" alt="弟兄姊妹合照"></div>
-   <div class="c2"><img src="img/2012-04.jpg" alt=""></div>
-   <div class="c3"><img src="img/2008-13.jpg" alt=""></div>
+   <div class="c1"><img src="img/ph-1.svg" alt="相片待補"></div>
+   <div class="c2"><img src="img/ph-3.svg" alt=""></div>
+   <div class="c3"><img src="img/ph-4.svg" alt=""></div>
    <svg class="sprig" viewBox="0 0 120 170" aria-hidden="true"><path d="M58 165C54 120 62 70 74 12" fill="none" stroke="var(--sage)" stroke-width="3" stroke-linecap="round"/><g fill="var(--sage)" opacity=".85"><ellipse cx="42" cy="120" rx="22" ry="9" transform="rotate(-35 42 120)"/><ellipse cx="82" cy="98" rx="22" ry="9" transform="rotate(35 82 98)"/><ellipse cx="44" cy="74" rx="20" ry="8" transform="rotate(-38 44 74)"/><ellipse cx="86" cy="50" rx="19" ry="8" transform="rotate(38 86 50)"/><ellipse cx="62" cy="22" rx="14" ry="6" transform="rotate(-70 62 22)"/></g></svg>
   </div>
  </div>
  <div class="next"><div><span data-i="nx_lbl"></span><strong id="nextName"></strong><span id="nextWhen"></span></div><div><span data-i="ad_lbl"></span><strong>九龍太子道西386號<br>太子樓四樓A&amp;B室</strong></div></div>
- <div class="mark">
-  <div class="logo"><img src="img/logo.png" alt="教會標誌：泰國地圖、一大一小兩隻手與青馬大橋"></div>
-  <div><h2 data-i="mk_h"></h2><p data-i="mk_p1"></p><p data-i="mk_p2"></p></div>
- </div>
 </section>
 
 <section id="p-creed" hidden>
@@ -240,9 +240,8 @@ blockquote{margin:8px 0 0;padding:14px 18px;background:var(--card);border-radius
  <h2 data-i="album_h"></h2>
  <p class="lead" data-i="album_lead"></p>
  <div id="pick">
-  <div class="deck" id="deck" role="group" aria-roledescription="carousel" aria-label="Activities"><div class="track" id="track"></div>
-   <button class="nav l" id="aPrev" aria-label="Previous">&#8592;</button><button class="nav r" id="aNext" aria-label="Next">&#8594;</button></div>
-  <div class="info" id="info" aria-live="polite"><h3 id="iT"></h3><div class="meta" id="iM"></div><p id="iD"></p><button class="primary" id="iGo" data-i="view"></button></div>
+  <div class="deck" id="deck" role="group" aria-roledescription="carousel" aria-label="Activities"><div class="track" id="track"></div></div>
+  <div class="info" id="info" aria-live="polite"><div class="irow"><button class="nav" id="aPrev" aria-label="Previous">&#8592;</button><h3 id="iT"></h3><button class="nav" id="aNext" aria-label="Next">&#8594;</button></div><div id="ib"><div class="meta" id="iM"></div><p id="iD"></p><button class="primary" id="iGo" data-i="view"></button></div></div>
  </div>
  <div class="gal" id="gal" hidden>
   <div class="gal-head"><button id="gBack"></button><h3 id="gT"></h3><span id="gM"></span></div>
@@ -285,7 +284,7 @@ const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const DATA=window.DATA||{years:{},activities:[]};
 const I18N={
 zh:{nav_home:'首頁',nav_creed:'教會信條',nav_story:'教會事工',nav_moves:'螞蟻搬家',nav_album:'教會活動',nav_team:'牧者及傳道',nav_times:'聚會時間',
-h_title:'一同相信，<br>一同生活。',h_lead:'我們是位於香港的泰語教會，自2003年起聚會。誠邀你與我們一同敬拜。',b_about:'認識我們',b_join:'加入我們',
+h_title:'一同相信，<br>一同生活。',h_lead:'我們是立足於香港的少數族裔教會，自2003年起聚會。標誌中的泰國地圖、一大一小兩隻手與青馬大橋，代表我們渴望成為人與人之間的橋樑。誠邀你與我們一同敬拜。',b_about:'認識我們',b_join:'加入我們',
 nx_lbl:'下一次主日聚會',ad_lbl:'現址',n_ss:'主日學',n_w:'主日崇拜',n_f:'團契',nx_now:'現正進行，',nx_sun:'星期日 ',
 mk_h:'教會標誌',mk_p1:'標誌以泰國地圖為輪廓，一大一小兩隻手在其中相連，前方是青馬大橋。',mk_p2:'我們是立足於香港的少數族裔教會，渴望成為人與人之間的橋樑，讓不同族群、不同年齡的人在基督裏彼此扶持、互相連結。',
 creed_h:'教會信條',story_h:'教會事工',story_lead:'由2003年11月租用啓德會址開始，按年份瀏覽教會事工。每年先顯示三張相片，其餘相片疊在下方，按「展開」即可橫向瀏覽。',
@@ -295,7 +294,7 @@ play:'▶ 自動播放',pause:'❚❚ 暫停',expand:'展開全部 {n} 張相片
 photo_l:'相片',pastor:'牧師',minister:'傳道',tbc2:'姓名待補<br>簡介及事奉範圍待補',d_sun:'星期日',d_thu:'星期四',w_ss:'主日學',w_w:'崇拜',w_f:'團契',w_p:'祈禱會',tbc:'時間待補',
 f_maps:'在 Google 地圖開啟',f_times:'星期日<br>主日學 9:45　崇拜 11:00　團契 14:00<br>星期四　祈禱會'},
 en:{nav_home:'Home',nav_creed:'Our Faith',nav_story:'Our Ministry',nav_moves:'Ants on the Move',nav_album:'Activities',nav_team:'Pastors',nav_times:'Service Times',
-h_title:'A place<br>to belong.',h_lead:'We are a Thai-speaking church in Hong Kong, gathering since 2003. You are warmly welcome to worship with us.',b_about:'About us',b_join:'Join us',
+h_title:'A place<br>to belong.',h_lead:'We are an ethnic-minority church rooted in Hong Kong, gathering since 2003. Our emblem joins the outline of Thailand, a large and a small hand, and the Tsing Ma Bridge, for our longing to be a bridge between people. You are warmly welcome to worship with us.',b_about:'About us',b_join:'Join us',
 nx_lbl:'Next Sunday gathering',ad_lbl:'Address',n_ss:'Sunday School',n_w:'Sunday Worship',n_f:'Fellowship',nx_now:'In progress, ',nx_sun:'Sunday ',
 mk_h:'Our emblem',mk_p1:'The emblem takes the outline of Thailand, with a large and a small hand joined within it, and the Tsing Ma Bridge in front.',mk_p2:'We are an ethnic-minority church rooted in Hong Kong. We long to be a bridge between people, so that people of different backgrounds and ages can support and connect with one another in Christ.',
 creed_h:'Statement of Faith',story_h:'Our Ministry',story_lead:'From November 2003, when we rented our first venue, browse our ministry year by year. Each year shows three photos with the rest stacked beneath; press Expand to browse sideways.',
@@ -305,7 +304,7 @@ play:'▶ Auto-play',pause:'❚❚ Pause',expand:'Show all {n} photos',collapse:
 photo_l:'Photo',pastor:'Pastor',minister:'Minister',tbc2:'Name to come<br>Biography to come',d_sun:'Sunday',d_thu:'Thursday',w_ss:'Sunday School',w_w:'Worship',w_f:'Fellowship',w_p:'Prayer meeting',tbc:'Time to come',
 f_maps:'Open in Google Maps',f_times:'Sunday<br>Sunday School 9:45, Worship 11:00, Fellowship 14:00<br>Thursday: prayer meeting'},
 th:{nav_home:'หน้าแรก',nav_creed:'หลักความเชื่อ',nav_story:'พันธกิจของเรา',nav_moves:'มดย้ายบ้าน',nav_album:'กิจกรรม',nav_team:'ศิษยาภิบาล',nav_times:'เวลานมัสการ',
-h_title:'ร่วมเชื่อ<br>ร่วมใช้ชีวิตด้วยกัน',h_lead:'เราเป็นคริสตจักรไทยในฮ่องกง นมัสการร่วมกันมาตั้งแต่ปี 2003 ขอเชิญคุณมานมัสการกับเรา',b_about:'รู้จักเรา',b_join:'ร่วมกับเรา',
+h_title:'ร่วมเชื่อ<br>ร่วมใช้ชีวิตด้วยกัน',h_lead:'เราเป็นคริสตจักรของชนกลุ่มน้อยในฮ่องกง นมัสการร่วมกันมาตั้งแต่ปี 2003 ตราสัญลักษณ์ที่มีแผนที่ประเทศไทย มือใหญ่และมือเล็ก และสะพานจิงหม่า สื่อถึงความปรารถนาที่จะเป็นสะพานเชื่อมระหว่างผู้คน ขอเชิญคุณมานมัสการร่วมกับเรา',b_about:'รู้จักเรา',b_join:'ร่วมกับเรา',
 nx_lbl:'การพบปะวันอาทิตย์ครั้งต่อไป',ad_lbl:'สถานที่',n_ss:'โรงเรียนวันอาทิตย์',n_w:'นมัสการวันอาทิตย์',n_f:'สามัคคีธรรม',nx_now:'กำลังดำเนินอยู่ ',nx_sun:'วันอาทิตย์ ',
 mk_h:'ตราสัญลักษณ์ของเรา',mk_p1:'ตราสัญลักษณ์เป็นรูปร่างแผนที่ประเทศไทย มีมือใหญ่และมือเล็กประสานกัน โดยมีสะพานจิงหม่า (Tsing Ma) อยู่ด้านหน้า',mk_p2:'เราเป็นคริสตจักรของชนกลุ่มน้อยที่ตั้งอยู่ในฮ่องกง ปรารถนาเป็นสะพานเชื่อมระหว่างผู้คน ให้ทุกเชื้อชาติและทุกวัยพยุงและเกื้อหนุนกันในพระคริสต์',
 creed_h:'หลักความเชื่อ',story_h:'พันธกิจของเรา',story_lead:'ตั้งแต่เดือนพฤศจิกายน 2003 ที่เช่าสถานที่แห่งแรก เลือกดูพันธกิจทีละปี แต่ละปีแสดงสามภาพ ภาพที่เหลือซ้อนอยู่ด้านล่าง กด “ดูทั้งหมด” เพื่อเลื่อนดูในแนวนอน',
@@ -392,11 +391,11 @@ $('#play').onclick=()=>{if(playing)return stopPlay();$('#play').textContent=t('p
 
 /* ---------- ants ---------- */
 const STOPS=[
- {y:2003,a:'啓德道',t:'2003年11月23日租用啓德會址並展開裝修工程，12月28日舉行第一次主日崇拜。',p:'img/2003-01.jpg'},
- {y:2008,a:'打鼓嶺道',t:'教會遷址至打鼓嶺道。',p:'img/2008-05.jpg'},
- {y:2013,a:'六合街',t:'教會遷址至新蒲崗，開設新的聚會地點。',p:'img/2013-06.jpg'},
- {y:2016,a:'聯合道',t:'教會遷址返回九龍城。',p:'img/2016-01.jpg'},
- {y:2022,a:'嘉林邊道',t:'教會遷址至伯特利神學院（恩光堂）。',p:'img/2022-02.jpg'},
+ {y:2003,a:'啓德道',t:'2003年11月23日租用啓德會址並展開裝修工程，12月28日舉行第一次主日崇拜。'},
+ {y:2008,a:'打鼓嶺道',t:'教會遷址至打鼓嶺道。'},
+ {y:2013,a:'六合街',t:'教會遷址至新蒲崗，開設新的聚會地點。'},
+ {y:2016,a:'聯合道',t:'教會遷址返回九龍城。'},
+ {y:2022,a:'嘉林邊道',t:'教會遷址至伯特利神學院（恩光堂）。'},
  {y:2026,a:'太子道西',t:'我們現時在九龍太子道西386號太子樓四樓A&B室聚會，歡迎你前來。'}];
 const NS='http://www.w3.org/2000/svg',S=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.append(e);return e};
 const LOAD={
@@ -458,8 +457,8 @@ function layout(p){if(!cards.length)return;const cw=cards[0].offsetWidth;
 function warm(){cards.forEach((c,i)=>{if(Math.abs(circ(i-act))<=2)c.querySelectorAll('img[data-src]').forEach(im=>{im.src=im.dataset.src;im.removeAttribute('data-src')})})}
 const aName=a=>LANG==='zh'?a.title+'　'+a.en:(LANG==='th'&&a.th?a.th:a.en);
 const aDesc=a=>LANG==='en'?a.descEn:LANG==='th'?a.descTh:a.desc;
-function setInfo(now){const a=ACT[act],info=$('#info');info.style.opacity=0;
- const f=()=>{$('#iT').textContent=aName(a);$('#iM').textContent=a.date+'　'+a.photos.length+' '+t('photos')+'　'+(act+1)+' / '+N;$('#iD').textContent=aDesc(a);info.style.opacity=1};
+function setInfo(now){const a=ACT[act],fd=v=>{$('#iT').style.opacity=v;$('#ib').style.opacity=v};fd(0);
+ const f=()=>{$('#iT').textContent=aName(a);$('#iM').textContent=(a.date?a.date+'　':'')+a.photos.length+' '+t('photos')+'　'+(act+1)+' / '+N;$('#iD').textContent=aDesc(a);fd(1)};
  now||calm?f():setTimeout(f,160)}
 function setTo(k){pos=k;act=mod(k,N);layout(pos);warm();
  cards.forEach((c,j)=>{c.classList.toggle('active',j===act);c.tabIndex=j===act?0:-1;c.setAttribute('aria-current',j===act);c.setAttribute('aria-label',aName(ACT[j])+'，'+(j+1)+' / '+N)});
@@ -473,7 +472,7 @@ deck.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.
 function endDrag(e){if(!drag)return;const d=drag;drag=null;deck.classList.remove('dragging');
  if(d.moved){hush=true;setTimeout(()=>hush=false,60);const v=(e.clientX-d.x)/Math.max(1,Date.now()-d.t);setTo(Math.round(pos-v*.5))}}
 deck.addEventListener('pointerup',endDrag);deck.addEventListener('pointercancel',endDrag);
-function openGal(i){galOpen=i;const a=ACT[i];$('#gT').textContent=aName(a);$('#gM').textContent=a.date+'　'+a.photos.length+' '+t('photos');
+function openGal(i){galOpen=i;const a=ACT[i];$('#gT').textContent=aName(a);$('#gM').textContent=(a.date?a.date+'　':'')+a.photos.length+' '+t('photos');
  const m=$('#mas');m.innerHTML='';const list=a.photos.map(p=>({src:p.src,cap:a.title+'　'+p.cap}));
  a.photos.forEach((p,j)=>{const b=shot(list,j);b.style.setProperty('--ar',p.w+'/'+p.h);b.style.setProperty('--d',Math.min(j,14));m.append(b)});
  $('#deck').classList.add('is-out');$('#info').classList.add('is-out');
@@ -503,7 +502,7 @@ function applyLang(){document.documentElement.lang={zh:'zh-Hant',en:'en',th:'th'
  nextG();
  cards.forEach((c,j)=>c.setAttribute('aria-label',aName(ACT[j])+'，'+(j+1)+' / '+N));
  setInfo(true);
- if(galOpen>=0){const a=ACT[galOpen];$('#gT').textContent=aName(a);$('#gM').textContent=a.date+'　'+a.photos.length+' '+t('photos')}}
+ if(galOpen>=0){const a=ACT[galOpen];$('#gT').textContent=aName(a);$('#gM').textContent=(a.date?a.date+'　':'')+a.photos.length+' '+t('photos')}}
 $$('[data-lg]').forEach(b=>b.onclick=()=>{LANG=b.dataset.lg;try{localStorage.setItem('lang',LANG)}catch(e){}applyLang()});
 
 setTo(0);addEventListener('hashchange',route);applyLang();route();
