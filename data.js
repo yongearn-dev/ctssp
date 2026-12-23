@@ -1,4 +1,6 @@
+// sheetUrl: paste the Google Sheet "Publish to web" CSV link between the quotes to load notices, posters, banners and videos from the sheet.
 window.DATA = {
+ "sheetUrl": "",
  "years": {
   "2003": [
    {
@@ -1359,5 +1361,142 @@ window.DATA = {
     }
    ]
   }
- ]
+ ],
+ "moves": [
+  [
+   {
+    "src": "img/mv-kaitak-1.jpg",
+    "w": 480,
+    "h": 640
+   },
+   {
+    "src": "img/mv-kaitak-2.jpg",
+    "w": 900,
+    "h": 675
+   },
+   {
+    "src": "img/mv-kaitak-3.jpg",
+    "w": 900,
+    "h": 675
+   },
+   {
+    "src": "img/mv-kaitak-4.jpg",
+    "w": 900,
+    "h": 675
+   }
+  ],
+  [
+   {
+    "src": "img/mv-tgl-1.jpg",
+    "w": 900,
+    "h": 675
+   },
+   {
+    "src": "img/mv-tgl-2.jpg",
+    "w": 900,
+    "h": 675
+   }
+  ],
+  [
+   {
+    "src": "img/mv-luk-1.jpg",
+    "w": 900,
+    "h": 506
+   },
+   {
+    "src": "img/mv-luk-2.jpg",
+    "w": 900,
+    "h": 514
+   }
+  ],
+  [
+   {
+    "src": "img/mv-uni-1.jpg",
+    "w": 900,
+    "h": 623
+   }
+  ],
+  [
+   {
+    "src": "img/mv-ka-1.jpg",
+    "w": 900,
+    "h": 502
+   },
+   {
+    "src": "img/mv-ka-2.jpg",
+    "w": 900,
+    "h": 427
+   }
+  ],
+  []
+ ],
+ "team": [
+  {
+   "name": "ศจ.วิชา ชานวิทิตกุล",
+   "nick": "",
+   "role": "pastor",
+   "photo": "img/team-1.jpg"
+  },
+  {
+   "name": "ศจ.ธัญพิสิษฐ์ มอเปาะกู่",
+   "nick": "อ.ลอง",
+   "role": "pastor",
+   "photo": "img/team-2.jpg"
+  },
+  {
+   "name": "อ.ซู่ซิน ชานวิทิตกุล",
+   "nick": "",
+   "role": "minister",
+   "photo": "img/team-3.jpg"
+  },
+  {
+   "name": "อ.ชินกร ไชยพิเดช",
+   "nick": "อ.โจ",
+   "role": "minister",
+   "photo": "img/team-4.jpg"
+  },
+  {
+   "name": "อ.ชลากรณ์ ไชยพิเดช",
+   "nick": "อ.กุ้ง",
+   "role": "minister",
+   "photo": "img/team-5.jpg"
+  },
+  {
+   "name": "อ.สุภาภรณ์ สุวรรณธรรมา",
+   "nick": "ครูกอง",
+   "role": "minister",
+   "photo": "img/team-6.jpg"
+  },
+  {
+   "name": "อ.วิรัญญา ฉาดฉาน",
+   "nick": "ครูใจ",
+   "role": "minister",
+   "photo": "img/team-7.jpg"
+  }
+ ],
+ "board": {
+  "notices": [
+   {
+    "date": "示例",
+    "title": "公告標題待補",
+    "en": "Notice title to come",
+    "th": "หัวข้อประกาศจะแจ้งภายหลัง",
+    "text": "最新消息及活動預告會顯示在這裡。",
+    "textEn": "News and event announcements will appear here.",
+    "textTh": "ข่าวสารและกิจกรรมล่าสุดจะแสดงที่นี่"
+   },
+   {
+    "date": "示例",
+    "title": "第二則公告待補",
+    "en": "Second notice to come",
+    "th": "ประกาศที่สองจะแจ้งภายหลัง",
+    "text": "可在 Google 表格或 data.js 新增、修改或隱藏公告。",
+    "textEn": "Add, edit or hide notices in the Google Sheet or in data.js.",
+    "textTh": "เพิ่ม แก้ไข หรือซ่อนประกาศได้ใน Google Sheet หรือ data.js"
+   }
+  ],
+  "posters": [],
+  "banners": []
+ },
+ "videos": []
 };
